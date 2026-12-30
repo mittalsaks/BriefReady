@@ -9,7 +9,7 @@
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
 ![Groq](https://img.shields.io/badge/AI-Groq%20(optional)-f55036)
 
-[**🚀 Live App**](YOUR_RENDER_LINK)
+[**🚀 Live App**](https://briefready-22r1.onrender.com)
 
 <img src="docs/screenshots/01-paste.png" width="850" alt="Paste the client message" />
 
