@@ -37,14 +37,14 @@ Freelancers often receive requests like *"Need a modern site for my bakery, ASAP
 
 ```mermaid
 flowchart TD
-    U["👤 Freelancer (browser)"] --> A["/api/analyze<br/>rule engine"]
-    U -. optional .-> S["/api/suggest"] -.-> G{{"Groq"}}
-    U --> F["/api/share"]
-    F --> DB[("MongoDB Atlas<br/>forms expire in 7 days")]
-    F --> M{{"Google Apps Script<br/>sends email"}}
-    M --> C["🙋 Client answer page<br/>/answer/[token]"]
-    C --> T["/api/share/[token]"] --> DB
-    U -->|"checks for the reply"| T
+    U[Freelancer] --> A[Analyze API - rule engine]
+    U -.->|optional| G[Groq AI check]
+    U --> F[Share API]
+    F --> DB[(MongoDB Atlas)]
+    F --> M[Google Apps Script email]
+    M --> C[Client answer form]
+    C --> DB
+    DB -->|reply updates brief| U
 ```
 
 **Design rule:** the core brief comes from deterministic code, so it works without AI.
