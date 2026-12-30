@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { analyze } from "./lib/engine";
+const get = (t: string, id: string) => analyze(t).items.find(i => i.id === id)!;
+assert.equal(get("Build a modern website quickly", "deadline").status, "Unclear");
+assert.equal(get("Build a modern website quickly", "pages").status, "Missing");
+assert.equal(get("I need 3 pages", "pages").status, "Confirmed");
+assert.equal(get("No payment needed", "payment").status, "Not included");
+assert.equal(get("We will send the photos", "content").status, "Confirmed");
+assert.equal(analyze("Single page site, add a contact page").conflicts.length, 1);
+const src = "Need a site for my bakery, ASAP. Make it feel like home";
+for (const i of analyze(src).items) assert.ok(src.includes(i.quote));
+console.log("All tests passed");
